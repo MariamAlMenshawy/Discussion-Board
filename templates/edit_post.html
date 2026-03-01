@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{%load widget_tweaks%}
+{% block title %}Edit Post{% endblock %}
+  
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><h1><a href="{% url 'home' %}">Boards</a></h1></li>
+        <li class="breadcrumb-item active"><a href="{% url 'board_topics' post.topic.board.pk%}">{{post.topic.board.name}}</a></li>
+                <li class="breadcrumb-item">Edit Post</li>
+{% endblock %}
+
+
+{% block content %}
+<form method="post" novalidate class="md-4">
+    {% csrf_token %}
+    {%include 'includes/form.html'%}
+    <br>
+    <button type="submit" class="btn btn-success">Save Changes</button>
+
+</form>
+{% endblock %}

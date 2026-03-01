@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{%load widget_tweaks%}
+{% block title %}Create new topic{% endblock %}
+  
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><h1><a href="{% url 'home' %}">Boards</a></h1></li>
+        <li class="breadcrumb-item active"><a href="{% url 'board_topics' board.pk%}">{{board.name}}</a></li>
+                <li class="breadcrumb-item">New Topic</li>
+{% endblock %}
+
+
+{% block content %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {%include 'includes/form.html'%}
+    <br>
+    <button type="submit">Add</button>
+
+</form>
+{% endblock %}

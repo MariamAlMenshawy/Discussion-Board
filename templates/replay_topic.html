@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{topic.subject}}{% endblock %}
+  
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><h1><a href="{% url 'home' %}">Boards</a></h1></li>
+    <li class="breadcrumb-item"><a href="{% url 'board_topics' topic.board.pk%}">{{topic.board.name}}</a></li>
+        <li class="breadcrumb-item active">{{topic.subject}}</li>
+        <li class="breadcrumb-item active">Post Replay</li>
+
+{% endblock %}
+
+{% block content %}
+ 
+<form method="post" class="mb-4">
+    {%csrf_token%}
+    {%include 'includes/form.html'%}
+    <button type="submit" class="btn btn-success">Post the replay</button>
+</form>
+
+{%for post in topic.posts.all%}
+<div class="col-10">
+    <p>{{post.created_by.username}}</p>
+    <p>{{post.message}}</p>
+    <p>{{post.created_dt}}</p>
+    <hr>
+</div>
+{%endfor%}
+
+{% endblock %}
